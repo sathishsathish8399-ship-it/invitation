@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kavitha ❤️ Valentine Surprise</title>
+
+<style>
+body{
+margin:0;
+overflow:hidden;
+font-family:'Comic Sans MS', cursive;
+background:linear-gradient(135deg,#ff4e8a,#ff9ecf);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+transition:1s;
+}
+
+/* Floating decorations */
+.float{
+position:absolute;
+font-size:2rem;
+animation:float 8s linear infinite;
+}
+@keyframes float{
+0%{transform:translateY(100vh);opacity:1;}
+100%{transform:translateY(-10vh);opacity:0;}
+}
+
+/* Slides */
+.slide{
+position:absolute;
+width:80%;
+max-width:650px;
+background:white;
+padding:40px;
+border-radius:30px;
+text-align:center;
+color:#ff2e63;
+box-shadow:0 20px 50px rgba(0,0,0,0.4);
+opacity:0;
+transform:scale(0.8) rotate(-3deg);
+transition:0.6s;
+z-index:1;
+filter:blur(3px);
+}
+
+.slide.active{
+opacity:1;
+transform:scale(1) rotate(3deg);
+z-index:5;
+filter:blur(0);
+animation:bounce 0.6s;
+}
+
+@keyframes bounce{
+0%{transform:scale(0.6) rotate(-10deg);}
+50%{transform:scale(1.1) rotate(10deg);}
+100%{transform:scale(1) rotate(3deg);}
+}
+
+button{
+padding:12px 35px;
+font-size:1.2rem;
+border:none;
+border-radius:50px;
+cursor:pointer;
+margin:10px;
+transition:0.3s;
+}
+
+.yes{
+background:#ff2e63;
+color:white;
+}
+.yes:hover{transform:scale(1.1);}
+
+.no{
+background:#444;
+color:white;
+position:absolute;
+}
+
+/* Love Rain */
+.love{
+position:absolute;
+font-size:1.5rem;
+animation:rain 4s linear infinite;
+}
+@keyframes rain{
+0%{transform:translateY(-10vh);}
+100%{transform:translateY(110vh);}
+}
+
+/* Fireworks */
+canvas{
+position:fixed;
+top:0;
+left:0;
+pointer-events:none;
+}
+
+/* Anime Mode */
+.animeMode{
+background:radial-gradient(circle at center,#ff00cc,#3333ff);
+}
+</style>
+</head>
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<!-- Slide 1 -->
+<div class="slide active" id="s1">
+<h1>Will You Be My Valentine? 💖</h1>
+<button class="yes" onclick="next1()">Yes ❤️</button>
+<button class="no" id="no1">No 😜</button>
+</div>
+
+<!-- Slide 2 -->
+<div class="slide" id="s2">
+<h2>Dear Kavitha 💕</h2>
+<p>You just made my heart run like Tom chasing Jerry! 😍</p>
+</div>
+
+<!-- Slide 3 -->
+<div class="slide" id="s3">
+<h2>Meet me @ Hive @4 PM ❤️</h2>
+<p><b>Don't forget to get the gift 🎁</b></p>
+<div style="font-size:2rem">🍫🍫🍫🍫🍫🍫</div>
+<br>
+<h3>Will you confirm our date?</h3>
+<button class="yes" onclick="animeMode()">Yes 💖</button>
+<button class="no" id="no2">No 😆</button>
+</div>
+
+<audio id="music" loop>
+<!-- Replace this with Perfect song mp3 -->
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+</audio>
+
+<script>
+const no1=document.getElementById("no1");
+const no2=document.getElementById("no2");
+const music=document.getElementById("music");
+
+/* Move No Buttons */
+function move(btn){
+btn.addEventListener("mouseover",()=>{
+btn.style.left=Math.random()*80+"vw";
+btn.style.top=Math.random()*80+"vh";
+});
+}
+move(no1);
+move(no2);
+
+/* Slide transitions */
+function next1(){
+document.getElementById("s1").classList.remove("active");
+document.getElementById("s2").classList.add("active");
+music.play();
+startFireworks();
+
+setTimeout(()=>{
+document.getElementById("s2").classList.remove("active");
+document.getElementById("s3").classList.add("active");
+startLoveRain();
+},4000);
+}
+
+/* Floating background */
+setInterval(()=>{
+let d=document.createElement("div");
+d.className="float";
+d.innerHTML=["🎈","🍫","💖","💕"][Math.floor(Math.random()*4)];
+d.style.left=Math.random()*100+"vw";
+document.body.appendChild(d);
+setTimeout(()=>d.remove(),8000);
+},700);
+
+/* Love rain */
+function startLoveRain(){
+setInterval(()=>{
+let l=document.createElement("div");
+l.className="love";
+l.innerHTML="💖";
+l.style.left=Math.random()*100+"vw";
+document.body.appendChild(l);
+setTimeout(()=>l.remove(),4000);
+},200);
+}
+
+/* Anime Mode */
+function animeMode(){
+document.body.classList.add("animeMode");
+startFireworks();
+startLoveRain();
+}
+
+/* Fireworks */
+function startFireworks(){
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let particles=[];
+function fire(){
+let x=Math.random()*canvas.width;
+let y=Math.random()*canvas.height/2;
+for(let i=0;i<60;i++){
+particles.push({
+x:x,y:y,
+angle:Math.random()*2*Math.PI,
+speed:Math.random()*5+2,
+radius:2
+});
+}
+}
+function animate(){
+ctx.fillStyle="rgba(0,0,0,0.2)";
+ctx.fillRect(0,0,canvas.width,canvas.height);
+particles.forEach((p,i)=>{
+p.x+=Math.cos(p.angle)*p.speed;
+p.y+=Math.sin(p.angle)*p.speed;
+p.radius*=0.96;
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.radius,0,Math.PI*2);
+ctx.fillStyle="hsl("+Math.random()*360+",100%,60%)";
+ctx.fill();
+if(p.radius<0.5)particles.splice(i,1);
+});
+requestAnimationFrame(animate);
+}
+setInterval(fire,800);
+animate();
+}
+</script>
+
+</body>
+</html>
